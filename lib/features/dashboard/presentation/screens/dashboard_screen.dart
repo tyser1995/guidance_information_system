@@ -22,16 +22,21 @@ class DashboardScreen extends ConsumerWidget {
     final followUpsAsync = ref.watch(upcomingFollowUpsProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.surfaceColor,
+      backgroundColor: AppTheme.surface,
       appBar: AppBar(
         title: const Text('Dashboard'),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1),
+        ),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Center(
               child: Text(
                 'Welcome, ${user?.fullName ?? ''}',
-                style: const TextStyle(fontSize: 13, color: Colors.white70),
+                style: const TextStyle(
+                    fontSize: 13, color: AppTheme.textSecondary),
               ),
             ),
           ),

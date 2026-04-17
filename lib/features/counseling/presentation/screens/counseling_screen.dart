@@ -21,15 +21,15 @@ class CounselingScreen extends ConsumerWidget {
       backgroundColor: AppTheme.surfaceColor,
       appBar: AppBar(
         title: const Text('Counseling Sessions'),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1),
+        ),
         actions: [
           FilledButton.icon(
             onPressed: () => context.go('/counseling/new'),
             icon: const Icon(Icons.add, size: 18),
             label: const Text('New Session'),
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: AppTheme.primaryColor,
-            ),
           ),
           const SizedBox(width: 16),
         ],

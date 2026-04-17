@@ -14,19 +14,30 @@ import '../../features/counseling/presentation/screens/counseling_screen.dart';
 import '../../features/counseling/presentation/screens/counseling_form_screen.dart';
 import '../../features/backup/presentation/screens/backup_screen.dart';
 import '../../features/users/presentation/screens/users_screen.dart';
+import '../../features/settings/presentation/screens/settings_screen.dart';
+import '../../features/archive/presentation/screens/archive_screen.dart';
+import '../../features/monitoring/presentation/screens/monitoring_screen.dart';
 import '../widgets/app_shell.dart';
 
 final _rootKey = GlobalKey<NavigatorState>();
 final _shellKey = GlobalKey<NavigatorState>();
 
+class _AuthChangeNotifier extends ChangeNotifier {
+  _AuthChangeNotifier(Ref ref) {
+    ref.listen(authProvider, (_, __) => notifyListeners());
+  }
+}
+
 final routerProvider = Provider<GoRouter>((ref) {
-  final auth = ref.watch(authProvider);
+  final notifier = _AuthChangeNotifier(ref);
+  ref.onDispose(notifier.dispose);
 
   return GoRouter(
     navigatorKey: _rootKey,
     initialLocation: '/dashboard',
+    refreshListenable: notifier,
     redirect: (context, state) {
-      final isLoggedIn = auth.isAuthenticated;
+      final isLoggedIn = ref.read(authProvider).isAuthenticated;
       final isLoginRoute = state.matchedLocation == '/login';
 
       if (!isLoggedIn && !isLoginRoute) return '/login';
@@ -111,6 +122,18 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/users',
             builder: (context, state) => const UsersScreen(),
+          ),
+          GoRoute(
+            path: '/settings',
+            builder: (context, state) => const SettingsScreen(),
+          ),
+          GoRoute(
+            path: '/archive',
+            builder: (context, state) => const ArchiveScreen(),
+          ),
+          GoRoute(
+            path: '/monitoring',
+            builder: (context, state) => const MonitoringScreen(),
           ),
         ],
       ),

@@ -23,15 +23,15 @@ class PsychScreen extends ConsumerWidget {
       backgroundColor: AppTheme.surfaceColor,
       appBar: AppBar(
         title: const Text('Psychological Tests'),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1),
+        ),
         actions: [
           FilledButton.icon(
             onPressed: () => context.go('/psychological/new'),
             icon: const Icon(Icons.add, size: 18),
             label: const Text('Add Test'),
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: AppTheme.primaryColor,
-            ),
           ),
           const SizedBox(width: 16),
         ],

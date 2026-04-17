@@ -37,6 +37,8 @@ class StudentsTable extends Table {
   TextColumn get emergencyRelation => text().nullable()();
   TextColumn get emergencyPhone => text().nullable()();
 
+  TextColumn get profileImageUrl => text().nullable()();
+
   // Record status
   BoolColumn get hasCumulativeRecord =>
       boolean().withDefault(const Constant(false))();

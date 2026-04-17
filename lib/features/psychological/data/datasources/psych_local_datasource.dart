@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 import '../../../../database/app_database.dart';
+import 'psych_datasource.dart';
 
 class PsychFilter {
   final String? search;
@@ -22,7 +23,7 @@ class PsychFilter {
   });
 }
 
-class PsychLocalDataSource {
+class PsychLocalDataSource implements PsychDataSource {
   final AppDatabase _db;
   final _uuid = const Uuid();
 

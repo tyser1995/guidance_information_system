@@ -8,6 +8,8 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../database/app_database.dart';
 import '../providers/students_provider.dart';
+import '../providers/medical_history_provider.dart';
+import '../../../../injection_container.dart';
 
 class StudentFormScreen extends ConsumerStatefulWidget {
   final String? studentId;
@@ -59,6 +61,12 @@ class _StudentFormScreenState extends ConsumerState<StudentFormScreen>
   final _emergRelCtrl = TextEditingController();
   final _emergPhoneCtrl = TextEditingController();
 
+  // Medical
+  final _illnessesCtrl = TextEditingController();
+  final _medicationsCtrl = TextEditingController();
+  final _allergiesCtrl = TextEditingController();
+  final _conditionsCtrl = TextEditingController();
+
   // Misc
   bool _hasCumulative = false;
   bool _hasPsych = false;
@@ -67,13 +75,23 @@ class _StudentFormScreenState extends ConsumerState<StudentFormScreen>
   @override
   void initState() {
     super.initState();
-    _tabs = TabController(length: 4, vsync: this);
+    _tabs = TabController(length: 5, vsync: this);
     if (widget.isEdit) _loadStudent();
   }
 
   Future<void> _loadStudent() async {
     final data = await ref.read(studentDetailProvider(widget.studentId!).future);
     if (data == null) return;
+
+    final medical = await ref.read(
+        medicalHistoryProvider(widget.studentId!).future);
+    if (medical != null) {
+      _illnessesCtrl.text = medical.illnesses ?? '';
+      _medicationsCtrl.text = medical.medications ?? '';
+      _allergiesCtrl.text = medical.allergies ?? '';
+      _conditionsCtrl.text = medical.conditions ?? '';
+    }
+
     setState(() {
       _sidCtrl.text = data.studentId;
       _firstCtrl.text = data.firstName;
@@ -117,6 +135,7 @@ class _StudentFormScreenState extends ConsumerState<StudentFormScreen>
       _collegeCtrl, _courseCtrl, _fatherCtrl, _fatherOccCtrl,
       _motherCtrl, _motherOccCtrl, _parentAddrCtrl, _parentPhoneCtrl,
       _emergCtrl, _emergRelCtrl, _emergPhoneCtrl, _remarksCtrl,
+      _illnessesCtrl, _medicationsCtrl, _allergiesCtrl, _conditionsCtrl,
     ]) {
       c.dispose();
     }
@@ -165,6 +184,30 @@ class _StudentFormScreenState extends ConsumerState<StudentFormScreen>
         .read(studentFormProvider.notifier)
         .save(companion, id: widget.studentId);
 
+    if (ok) {
+      final targetId = widget.studentId ??
+          (await ref
+              .read(studentsDataSourceProvider)
+              .getStudentByStudentId(_sidCtrl.text.trim()))
+              ?.id;
+
+      if (targetId != null) {
+        final medCompanion = MedicalHistoryTableCompanion(
+          illnesses: Value(
+              _illnessesCtrl.text.trim().isEmpty ? null : _illnessesCtrl.text.trim()),
+          medications: Value(
+              _medicationsCtrl.text.trim().isEmpty ? null : _medicationsCtrl.text.trim()),
+          allergies: Value(
+              _allergiesCtrl.text.trim().isEmpty ? null : _allergiesCtrl.text.trim()),
+          conditions: Value(
+              _conditionsCtrl.text.trim().isEmpty ? null : _conditionsCtrl.text.trim()),
+        );
+        await ref
+            .read(medicalHistoryFormProvider(targetId).notifier)
+            .save(medCompanion);
+      }
+    }
+
     if (ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -195,6 +238,7 @@ class _StudentFormScreenState extends ConsumerState<StudentFormScreen>
             Tab(text: 'Personal'),
             Tab(text: 'Academic'),
             Tab(text: 'Family'),
+            Tab(text: 'Medical'),
             Tab(text: 'Other'),
           ],
         ),
@@ -237,6 +281,12 @@ class _StudentFormScreenState extends ConsumerState<StudentFormScreen>
               motherOccCtrl: _motherOccCtrl,
               parentAddrCtrl: _parentAddrCtrl,
               parentPhoneCtrl: _parentPhoneCtrl,
+            ),
+            _MedicalTab(
+              illnessesCtrl: _illnessesCtrl,
+              medicationsCtrl: _medicationsCtrl,
+              allergiesCtrl: _allergiesCtrl,
+              conditionsCtrl: _conditionsCtrl,
             ),
             _OtherTab(
               emergCtrl: _emergCtrl,
@@ -592,6 +642,69 @@ class _OtherTab extends StatelessWidget {
             maxLines: 4,
             decoration: const InputDecoration(
               labelText: 'Remarks / Notes',
+              alignLabelWithHint: true,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MedicalTab extends StatelessWidget {
+  final TextEditingController illnessesCtrl, medicationsCtrl,
+      allergiesCtrl, conditionsCtrl;
+
+  const _MedicalTab({
+    required this.illnessesCtrl,
+    required this.medicationsCtrl,
+    required this.allergiesCtrl,
+    required this.conditionsCtrl,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _SectionTitle('Medical History'),
+          TextFormField(
+            controller: illnessesCtrl,
+            maxLines: 3,
+            decoration: const InputDecoration(
+              labelText: 'Illnesses / Diagnoses',
+              alignLabelWithHint: true,
+              hintText: 'e.g. Asthma, Hypertension',
+            ),
+          ),
+          const SizedBox(height: 16),
+          TextFormField(
+            controller: medicationsCtrl,
+            maxLines: 3,
+            decoration: const InputDecoration(
+              labelText: 'Current Medications',
+              alignLabelWithHint: true,
+              hintText: 'e.g. Salbutamol 2mg',
+            ),
+          ),
+          const SizedBox(height: 16),
+          TextFormField(
+            controller: allergiesCtrl,
+            maxLines: 3,
+            decoration: const InputDecoration(
+              labelText: 'Allergies',
+              alignLabelWithHint: true,
+              hintText: 'e.g. Penicillin, peanuts',
+            ),
+          ),
+          const SizedBox(height: 16),
+          TextFormField(
+            controller: conditionsCtrl,
+            maxLines: 3,
+            decoration: const InputDecoration(
+              labelText: 'Other Conditions / Notes',
               alignLabelWithHint: true,
             ),
           ),

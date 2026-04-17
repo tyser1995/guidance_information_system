@@ -3,8 +3,9 @@ import 'package:uuid/uuid.dart';
 import '../../../../core/utils/app_logger.dart';
 import '../../../../core/utils/password_hasher.dart';
 import '../../../../database/app_database.dart';
+import 'auth_datasource.dart';
 
-class AuthLocalDataSource {
+class AuthLocalDataSource implements AuthDataSource {
   final AppDatabase _db;
   final _uuid = const Uuid();
 

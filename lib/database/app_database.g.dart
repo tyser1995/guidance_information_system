@@ -1060,6 +1060,17 @@ class $StudentsTableTable extends StudentsTable
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _profileImageUrlMeta = const VerificationMeta(
+    'profileImageUrl',
+  );
+  @override
+  late final GeneratedColumn<String> profileImageUrl = GeneratedColumn<String>(
+    'profile_image_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _hasCumulativeRecordMeta =
       const VerificationMeta('hasCumulativeRecord');
   @override
@@ -1176,6 +1187,7 @@ class $StudentsTableTable extends StudentsTable
     emergencyContact,
     emergencyRelation,
     emergencyPhone,
+    profileImageUrl,
     hasCumulativeRecord,
     hasPsychTest,
     counselorId,
@@ -1406,6 +1418,15 @@ class $StudentsTableTable extends StudentsTable
         ),
       );
     }
+    if (data.containsKey('profile_image_url')) {
+      context.handle(
+        _profileImageUrlMeta,
+        profileImageUrl.isAcceptableOrUnknown(
+          data['profile_image_url']!,
+          _profileImageUrlMeta,
+        ),
+      );
+    }
     if (data.containsKey('has_cumulative_record')) {
       context.handle(
         _hasCumulativeRecordMeta,
@@ -1578,6 +1599,10 @@ class $StudentsTableTable extends StudentsTable
         DriftSqlType.string,
         data['${effectivePrefix}emergency_phone'],
       ),
+      profileImageUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_image_url'],
+      ),
       hasCumulativeRecord: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}has_cumulative_record'],
@@ -1645,6 +1670,7 @@ class StudentsTableData extends DataClass
   final String? emergencyContact;
   final String? emergencyRelation;
   final String? emergencyPhone;
+  final String? profileImageUrl;
   final bool hasCumulativeRecord;
   final bool hasPsychTest;
   final String? counselorId;
@@ -1681,6 +1707,7 @@ class StudentsTableData extends DataClass
     this.emergencyContact,
     this.emergencyRelation,
     this.emergencyPhone,
+    this.profileImageUrl,
     required this.hasCumulativeRecord,
     required this.hasPsychTest,
     this.counselorId,
@@ -1753,6 +1780,9 @@ class StudentsTableData extends DataClass
     }
     if (!nullToAbsent || emergencyPhone != null) {
       map['emergency_phone'] = Variable<String>(emergencyPhone);
+    }
+    if (!nullToAbsent || profileImageUrl != null) {
+      map['profile_image_url'] = Variable<String>(profileImageUrl);
     }
     map['has_cumulative_record'] = Variable<bool>(hasCumulativeRecord);
     map['has_psych_test'] = Variable<bool>(hasPsychTest);
@@ -1834,6 +1864,9 @@ class StudentsTableData extends DataClass
       emergencyPhone: emergencyPhone == null && nullToAbsent
           ? const Value.absent()
           : Value(emergencyPhone),
+      profileImageUrl: profileImageUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(profileImageUrl),
       hasCumulativeRecord: Value(hasCumulativeRecord),
       hasPsychTest: Value(hasPsychTest),
       counselorId: counselorId == null && nullToAbsent
@@ -1886,6 +1919,7 @@ class StudentsTableData extends DataClass
         json['emergencyRelation'],
       ),
       emergencyPhone: serializer.fromJson<String?>(json['emergencyPhone']),
+      profileImageUrl: serializer.fromJson<String?>(json['profileImageUrl']),
       hasCumulativeRecord: serializer.fromJson<bool>(
         json['hasCumulativeRecord'],
       ),
@@ -1929,6 +1963,7 @@ class StudentsTableData extends DataClass
       'emergencyContact': serializer.toJson<String?>(emergencyContact),
       'emergencyRelation': serializer.toJson<String?>(emergencyRelation),
       'emergencyPhone': serializer.toJson<String?>(emergencyPhone),
+      'profileImageUrl': serializer.toJson<String?>(profileImageUrl),
       'hasCumulativeRecord': serializer.toJson<bool>(hasCumulativeRecord),
       'hasPsychTest': serializer.toJson<bool>(hasPsychTest),
       'counselorId': serializer.toJson<String?>(counselorId),
@@ -1968,6 +2003,7 @@ class StudentsTableData extends DataClass
     Value<String?> emergencyContact = const Value.absent(),
     Value<String?> emergencyRelation = const Value.absent(),
     Value<String?> emergencyPhone = const Value.absent(),
+    Value<String?> profileImageUrl = const Value.absent(),
     bool? hasCumulativeRecord,
     bool? hasPsychTest,
     Value<String?> counselorId = const Value.absent(),
@@ -2016,6 +2052,9 @@ class StudentsTableData extends DataClass
     emergencyPhone: emergencyPhone.present
         ? emergencyPhone.value
         : this.emergencyPhone,
+    profileImageUrl: profileImageUrl.present
+        ? profileImageUrl.value
+        : this.profileImageUrl,
     hasCumulativeRecord: hasCumulativeRecord ?? this.hasCumulativeRecord,
     hasPsychTest: hasPsychTest ?? this.hasPsychTest,
     counselorId: counselorId.present ? counselorId.value : this.counselorId,
@@ -2080,6 +2119,9 @@ class StudentsTableData extends DataClass
       emergencyPhone: data.emergencyPhone.present
           ? data.emergencyPhone.value
           : this.emergencyPhone,
+      profileImageUrl: data.profileImageUrl.present
+          ? data.profileImageUrl.value
+          : this.profileImageUrl,
       hasCumulativeRecord: data.hasCumulativeRecord.present
           ? data.hasCumulativeRecord.value
           : this.hasCumulativeRecord,
@@ -2129,6 +2171,7 @@ class StudentsTableData extends DataClass
           ..write('emergencyContact: $emergencyContact, ')
           ..write('emergencyRelation: $emergencyRelation, ')
           ..write('emergencyPhone: $emergencyPhone, ')
+          ..write('profileImageUrl: $profileImageUrl, ')
           ..write('hasCumulativeRecord: $hasCumulativeRecord, ')
           ..write('hasPsychTest: $hasPsychTest, ')
           ..write('counselorId: $counselorId, ')
@@ -2170,6 +2213,7 @@ class StudentsTableData extends DataClass
     emergencyContact,
     emergencyRelation,
     emergencyPhone,
+    profileImageUrl,
     hasCumulativeRecord,
     hasPsychTest,
     counselorId,
@@ -2210,6 +2254,7 @@ class StudentsTableData extends DataClass
           other.emergencyContact == this.emergencyContact &&
           other.emergencyRelation == this.emergencyRelation &&
           other.emergencyPhone == this.emergencyPhone &&
+          other.profileImageUrl == this.profileImageUrl &&
           other.hasCumulativeRecord == this.hasCumulativeRecord &&
           other.hasPsychTest == this.hasPsychTest &&
           other.counselorId == this.counselorId &&
@@ -2248,6 +2293,7 @@ class StudentsTableCompanion extends UpdateCompanion<StudentsTableData> {
   final Value<String?> emergencyContact;
   final Value<String?> emergencyRelation;
   final Value<String?> emergencyPhone;
+  final Value<String?> profileImageUrl;
   final Value<bool> hasCumulativeRecord;
   final Value<bool> hasPsychTest;
   final Value<String?> counselorId;
@@ -2285,6 +2331,7 @@ class StudentsTableCompanion extends UpdateCompanion<StudentsTableData> {
     this.emergencyContact = const Value.absent(),
     this.emergencyRelation = const Value.absent(),
     this.emergencyPhone = const Value.absent(),
+    this.profileImageUrl = const Value.absent(),
     this.hasCumulativeRecord = const Value.absent(),
     this.hasPsychTest = const Value.absent(),
     this.counselorId = const Value.absent(),
@@ -2323,6 +2370,7 @@ class StudentsTableCompanion extends UpdateCompanion<StudentsTableData> {
     this.emergencyContact = const Value.absent(),
     this.emergencyRelation = const Value.absent(),
     this.emergencyPhone = const Value.absent(),
+    this.profileImageUrl = const Value.absent(),
     this.hasCumulativeRecord = const Value.absent(),
     this.hasPsychTest = const Value.absent(),
     this.counselorId = const Value.absent(),
@@ -2369,6 +2417,7 @@ class StudentsTableCompanion extends UpdateCompanion<StudentsTableData> {
     Expression<String>? emergencyContact,
     Expression<String>? emergencyRelation,
     Expression<String>? emergencyPhone,
+    Expression<String>? profileImageUrl,
     Expression<bool>? hasCumulativeRecord,
     Expression<bool>? hasPsychTest,
     Expression<String>? counselorId,
@@ -2407,6 +2456,7 @@ class StudentsTableCompanion extends UpdateCompanion<StudentsTableData> {
       if (emergencyContact != null) 'emergency_contact': emergencyContact,
       if (emergencyRelation != null) 'emergency_relation': emergencyRelation,
       if (emergencyPhone != null) 'emergency_phone': emergencyPhone,
+      if (profileImageUrl != null) 'profile_image_url': profileImageUrl,
       if (hasCumulativeRecord != null)
         'has_cumulative_record': hasCumulativeRecord,
       if (hasPsychTest != null) 'has_psych_test': hasPsychTest,
@@ -2448,6 +2498,7 @@ class StudentsTableCompanion extends UpdateCompanion<StudentsTableData> {
     Value<String?>? emergencyContact,
     Value<String?>? emergencyRelation,
     Value<String?>? emergencyPhone,
+    Value<String?>? profileImageUrl,
     Value<bool>? hasCumulativeRecord,
     Value<bool>? hasPsychTest,
     Value<String?>? counselorId,
@@ -2486,6 +2537,7 @@ class StudentsTableCompanion extends UpdateCompanion<StudentsTableData> {
       emergencyContact: emergencyContact ?? this.emergencyContact,
       emergencyRelation: emergencyRelation ?? this.emergencyRelation,
       emergencyPhone: emergencyPhone ?? this.emergencyPhone,
+      profileImageUrl: profileImageUrl ?? this.profileImageUrl,
       hasCumulativeRecord: hasCumulativeRecord ?? this.hasCumulativeRecord,
       hasPsychTest: hasPsychTest ?? this.hasPsychTest,
       counselorId: counselorId ?? this.counselorId,
@@ -2584,6 +2636,9 @@ class StudentsTableCompanion extends UpdateCompanion<StudentsTableData> {
     if (emergencyPhone.present) {
       map['emergency_phone'] = Variable<String>(emergencyPhone.value);
     }
+    if (profileImageUrl.present) {
+      map['profile_image_url'] = Variable<String>(profileImageUrl.value);
+    }
     if (hasCumulativeRecord.present) {
       map['has_cumulative_record'] = Variable<bool>(hasCumulativeRecord.value);
     }
@@ -2642,6 +2697,7 @@ class StudentsTableCompanion extends UpdateCompanion<StudentsTableData> {
           ..write('emergencyContact: $emergencyContact, ')
           ..write('emergencyRelation: $emergencyRelation, ')
           ..write('emergencyPhone: $emergencyPhone, ')
+          ..write('profileImageUrl: $profileImageUrl, ')
           ..write('hasCumulativeRecord: $hasCumulativeRecord, ')
           ..write('hasPsychTest: $hasPsychTest, ')
           ..write('counselorId: $counselorId, ')
@@ -7337,6 +7393,533 @@ class AuditLogsTableCompanion extends UpdateCompanion<AuditLogsTableData> {
   }
 }
 
+class $MedicalHistoryTableTable extends MedicalHistoryTable
+    with TableInfo<$MedicalHistoryTableTable, MedicalHistoryTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MedicalHistoryTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _studentIdMeta = const VerificationMeta(
+    'studentId',
+  );
+  @override
+  late final GeneratedColumn<String> studentId = GeneratedColumn<String>(
+    'student_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES students (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _illnessesMeta = const VerificationMeta(
+    'illnesses',
+  );
+  @override
+  late final GeneratedColumn<String> illnesses = GeneratedColumn<String>(
+    'illnesses',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _medicationsMeta = const VerificationMeta(
+    'medications',
+  );
+  @override
+  late final GeneratedColumn<String> medications = GeneratedColumn<String>(
+    'medications',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _allergiesMeta = const VerificationMeta(
+    'allergies',
+  );
+  @override
+  late final GeneratedColumn<String> allergies = GeneratedColumn<String>(
+    'allergies',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _conditionsMeta = const VerificationMeta(
+    'conditions',
+  );
+  @override
+  late final GeneratedColumn<String> conditions = GeneratedColumn<String>(
+    'conditions',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    studentId,
+    illnesses,
+    medications,
+    allergies,
+    conditions,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'medical_history';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MedicalHistoryTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('student_id')) {
+      context.handle(
+        _studentIdMeta,
+        studentId.isAcceptableOrUnknown(data['student_id']!, _studentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_studentIdMeta);
+    }
+    if (data.containsKey('illnesses')) {
+      context.handle(
+        _illnessesMeta,
+        illnesses.isAcceptableOrUnknown(data['illnesses']!, _illnessesMeta),
+      );
+    }
+    if (data.containsKey('medications')) {
+      context.handle(
+        _medicationsMeta,
+        medications.isAcceptableOrUnknown(
+          data['medications']!,
+          _medicationsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('allergies')) {
+      context.handle(
+        _allergiesMeta,
+        allergies.isAcceptableOrUnknown(data['allergies']!, _allergiesMeta),
+      );
+    }
+    if (data.containsKey('conditions')) {
+      context.handle(
+        _conditionsMeta,
+        conditions.isAcceptableOrUnknown(data['conditions']!, _conditionsMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MedicalHistoryTableData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedicalHistoryTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      studentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}student_id'],
+      )!,
+      illnesses: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}illnesses'],
+      ),
+      medications: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}medications'],
+      ),
+      allergies: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}allergies'],
+      ),
+      conditions: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}conditions'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $MedicalHistoryTableTable createAlias(String alias) {
+    return $MedicalHistoryTableTable(attachedDatabase, alias);
+  }
+}
+
+class MedicalHistoryTableData extends DataClass
+    implements Insertable<MedicalHistoryTableData> {
+  final String id;
+  final String studentId;
+  final String? illnesses;
+  final String? medications;
+  final String? allergies;
+  final String? conditions;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const MedicalHistoryTableData({
+    required this.id,
+    required this.studentId,
+    this.illnesses,
+    this.medications,
+    this.allergies,
+    this.conditions,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['student_id'] = Variable<String>(studentId);
+    if (!nullToAbsent || illnesses != null) {
+      map['illnesses'] = Variable<String>(illnesses);
+    }
+    if (!nullToAbsent || medications != null) {
+      map['medications'] = Variable<String>(medications);
+    }
+    if (!nullToAbsent || allergies != null) {
+      map['allergies'] = Variable<String>(allergies);
+    }
+    if (!nullToAbsent || conditions != null) {
+      map['conditions'] = Variable<String>(conditions);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  MedicalHistoryTableCompanion toCompanion(bool nullToAbsent) {
+    return MedicalHistoryTableCompanion(
+      id: Value(id),
+      studentId: Value(studentId),
+      illnesses: illnesses == null && nullToAbsent
+          ? const Value.absent()
+          : Value(illnesses),
+      medications: medications == null && nullToAbsent
+          ? const Value.absent()
+          : Value(medications),
+      allergies: allergies == null && nullToAbsent
+          ? const Value.absent()
+          : Value(allergies),
+      conditions: conditions == null && nullToAbsent
+          ? const Value.absent()
+          : Value(conditions),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory MedicalHistoryTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedicalHistoryTableData(
+      id: serializer.fromJson<String>(json['id']),
+      studentId: serializer.fromJson<String>(json['studentId']),
+      illnesses: serializer.fromJson<String?>(json['illnesses']),
+      medications: serializer.fromJson<String?>(json['medications']),
+      allergies: serializer.fromJson<String?>(json['allergies']),
+      conditions: serializer.fromJson<String?>(json['conditions']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'studentId': serializer.toJson<String>(studentId),
+      'illnesses': serializer.toJson<String?>(illnesses),
+      'medications': serializer.toJson<String?>(medications),
+      'allergies': serializer.toJson<String?>(allergies),
+      'conditions': serializer.toJson<String?>(conditions),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  MedicalHistoryTableData copyWith({
+    String? id,
+    String? studentId,
+    Value<String?> illnesses = const Value.absent(),
+    Value<String?> medications = const Value.absent(),
+    Value<String?> allergies = const Value.absent(),
+    Value<String?> conditions = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => MedicalHistoryTableData(
+    id: id ?? this.id,
+    studentId: studentId ?? this.studentId,
+    illnesses: illnesses.present ? illnesses.value : this.illnesses,
+    medications: medications.present ? medications.value : this.medications,
+    allergies: allergies.present ? allergies.value : this.allergies,
+    conditions: conditions.present ? conditions.value : this.conditions,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  MedicalHistoryTableData copyWithCompanion(MedicalHistoryTableCompanion data) {
+    return MedicalHistoryTableData(
+      id: data.id.present ? data.id.value : this.id,
+      studentId: data.studentId.present ? data.studentId.value : this.studentId,
+      illnesses: data.illnesses.present ? data.illnesses.value : this.illnesses,
+      medications: data.medications.present
+          ? data.medications.value
+          : this.medications,
+      allergies: data.allergies.present ? data.allergies.value : this.allergies,
+      conditions: data.conditions.present
+          ? data.conditions.value
+          : this.conditions,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicalHistoryTableData(')
+          ..write('id: $id, ')
+          ..write('studentId: $studentId, ')
+          ..write('illnesses: $illnesses, ')
+          ..write('medications: $medications, ')
+          ..write('allergies: $allergies, ')
+          ..write('conditions: $conditions, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    studentId,
+    illnesses,
+    medications,
+    allergies,
+    conditions,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedicalHistoryTableData &&
+          other.id == this.id &&
+          other.studentId == this.studentId &&
+          other.illnesses == this.illnesses &&
+          other.medications == this.medications &&
+          other.allergies == this.allergies &&
+          other.conditions == this.conditions &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class MedicalHistoryTableCompanion
+    extends UpdateCompanion<MedicalHistoryTableData> {
+  final Value<String> id;
+  final Value<String> studentId;
+  final Value<String?> illnesses;
+  final Value<String?> medications;
+  final Value<String?> allergies;
+  final Value<String?> conditions;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const MedicalHistoryTableCompanion({
+    this.id = const Value.absent(),
+    this.studentId = const Value.absent(),
+    this.illnesses = const Value.absent(),
+    this.medications = const Value.absent(),
+    this.allergies = const Value.absent(),
+    this.conditions = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MedicalHistoryTableCompanion.insert({
+    required String id,
+    required String studentId,
+    this.illnesses = const Value.absent(),
+    this.medications = const Value.absent(),
+    this.allergies = const Value.absent(),
+    this.conditions = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       studentId = Value(studentId);
+  static Insertable<MedicalHistoryTableData> custom({
+    Expression<String>? id,
+    Expression<String>? studentId,
+    Expression<String>? illnesses,
+    Expression<String>? medications,
+    Expression<String>? allergies,
+    Expression<String>? conditions,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (studentId != null) 'student_id': studentId,
+      if (illnesses != null) 'illnesses': illnesses,
+      if (medications != null) 'medications': medications,
+      if (allergies != null) 'allergies': allergies,
+      if (conditions != null) 'conditions': conditions,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MedicalHistoryTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? studentId,
+    Value<String?>? illnesses,
+    Value<String?>? medications,
+    Value<String?>? allergies,
+    Value<String?>? conditions,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return MedicalHistoryTableCompanion(
+      id: id ?? this.id,
+      studentId: studentId ?? this.studentId,
+      illnesses: illnesses ?? this.illnesses,
+      medications: medications ?? this.medications,
+      allergies: allergies ?? this.allergies,
+      conditions: conditions ?? this.conditions,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (studentId.present) {
+      map['student_id'] = Variable<String>(studentId.value);
+    }
+    if (illnesses.present) {
+      map['illnesses'] = Variable<String>(illnesses.value);
+    }
+    if (medications.present) {
+      map['medications'] = Variable<String>(medications.value);
+    }
+    if (allergies.present) {
+      map['allergies'] = Variable<String>(allergies.value);
+    }
+    if (conditions.present) {
+      map['conditions'] = Variable<String>(conditions.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicalHistoryTableCompanion(')
+          ..write('id: $id, ')
+          ..write('studentId: $studentId, ')
+          ..write('illnesses: $illnesses, ')
+          ..write('medications: $medications, ')
+          ..write('allergies: $allergies, ')
+          ..write('conditions: $conditions, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7353,6 +7936,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $BackupSettingsTableTable backupSettingsTable =
       $BackupSettingsTableTable(this);
   late final $AuditLogsTableTable auditLogsTable = $AuditLogsTableTable(this);
+  late final $MedicalHistoryTableTable medicalHistoryTable =
+      $MedicalHistoryTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7366,6 +7951,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     academicRecordsTable,
     backupSettingsTable,
     auditLogsTable,
+    medicalHistoryTable,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -7396,6 +7982,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('academic_records', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'students',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('medical_history', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -7786,6 +8379,7 @@ typedef $$StudentsTableTableCreateCompanionBuilder =
       Value<String?> emergencyContact,
       Value<String?> emergencyRelation,
       Value<String?> emergencyPhone,
+      Value<String?> profileImageUrl,
       Value<bool> hasCumulativeRecord,
       Value<bool> hasPsychTest,
       Value<String?> counselorId,
@@ -7825,6 +8419,7 @@ typedef $$StudentsTableTableUpdateCompanionBuilder =
       Value<String?> emergencyContact,
       Value<String?> emergencyRelation,
       Value<String?> emergencyPhone,
+      Value<String?> profileImageUrl,
       Value<bool> hasCumulativeRecord,
       Value<bool> hasPsychTest,
       Value<String?> counselorId,
@@ -7950,6 +8545,33 @@ final class $$StudentsTableTableReferences
 
     final cache = $_typedResult.readTableOrNull(
       _academicRecordsTableRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $MedicalHistoryTableTable,
+    List<MedicalHistoryTableData>
+  >
+  _medicalHistoryTableRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.medicalHistoryTable,
+        aliasName: $_aliasNameGenerator(
+          db.studentsTable.id,
+          db.medicalHistoryTable.studentId,
+        ),
+      );
+
+  $$MedicalHistoryTableTableProcessedTableManager get medicalHistoryTableRefs {
+    final manager = $$MedicalHistoryTableTableTableManager(
+      $_db,
+      $_db.medicalHistoryTable,
+    ).filter((f) => f.studentId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _medicalHistoryTableRefsTable($_db),
     );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
@@ -8106,6 +8728,11 @@ class $$StudentsTableTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get profileImageUrl => $composableBuilder(
+    column: $table.profileImageUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<bool> get hasCumulativeRecord => $composableBuilder(
     column: $table.hasCumulativeRecord,
     builder: (column) => ColumnFilters(column),
@@ -8235,6 +8862,31 @@ class $$StudentsTableTableFilterComposer
           }) => $$AcademicRecordsTableTableFilterComposer(
             $db: $db,
             $table: $db.academicRecordsTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> medicalHistoryTableRefs(
+    Expression<bool> Function($$MedicalHistoryTableTableFilterComposer f) f,
+  ) {
+    final $$MedicalHistoryTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.medicalHistoryTable,
+      getReferencedColumn: (t) => t.studentId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicalHistoryTableTableFilterComposer(
+            $db: $db,
+            $table: $db.medicalHistoryTable,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8394,6 +9046,11 @@ class $$StudentsTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get profileImageUrl => $composableBuilder(
+    column: $table.profileImageUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get hasCumulativeRecord => $composableBuilder(
     column: $table.hasCumulativeRecord,
     builder: (column) => ColumnOrderings(column),
@@ -8549,6 +9206,11 @@ class $$StudentsTableTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get profileImageUrl => $composableBuilder(
+    column: $table.profileImageUrl,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<bool> get hasCumulativeRecord => $composableBuilder(
     column: $table.hasCumulativeRecord,
     builder: (column) => column,
@@ -8683,6 +9345,32 @@ class $$StudentsTableTableAnnotationComposer
         );
     return f(composer);
   }
+
+  Expression<T> medicalHistoryTableRefs<T extends Object>(
+    Expression<T> Function($$MedicalHistoryTableTableAnnotationComposer a) f,
+  ) {
+    final $$MedicalHistoryTableTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.medicalHistoryTable,
+          getReferencedColumn: (t) => t.studentId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$MedicalHistoryTableTableAnnotationComposer(
+                $db: $db,
+                $table: $db.medicalHistoryTable,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$StudentsTableTableTableManager
@@ -8703,6 +9391,7 @@ class $$StudentsTableTableTableManager
             bool counselingSessionsTableRefs,
             bool cumulativeRecordsTableRefs,
             bool academicRecordsTableRefs,
+            bool medicalHistoryTableRefs,
           })
         > {
   $$StudentsTableTableTableManager(_$AppDatabase db, $StudentsTableTable table)
@@ -8746,6 +9435,7 @@ class $$StudentsTableTableTableManager
                 Value<String?> emergencyContact = const Value.absent(),
                 Value<String?> emergencyRelation = const Value.absent(),
                 Value<String?> emergencyPhone = const Value.absent(),
+                Value<String?> profileImageUrl = const Value.absent(),
                 Value<bool> hasCumulativeRecord = const Value.absent(),
                 Value<bool> hasPsychTest = const Value.absent(),
                 Value<String?> counselorId = const Value.absent(),
@@ -8783,6 +9473,7 @@ class $$StudentsTableTableTableManager
                 emergencyContact: emergencyContact,
                 emergencyRelation: emergencyRelation,
                 emergencyPhone: emergencyPhone,
+                profileImageUrl: profileImageUrl,
                 hasCumulativeRecord: hasCumulativeRecord,
                 hasPsychTest: hasPsychTest,
                 counselorId: counselorId,
@@ -8822,6 +9513,7 @@ class $$StudentsTableTableTableManager
                 Value<String?> emergencyContact = const Value.absent(),
                 Value<String?> emergencyRelation = const Value.absent(),
                 Value<String?> emergencyPhone = const Value.absent(),
+                Value<String?> profileImageUrl = const Value.absent(),
                 Value<bool> hasCumulativeRecord = const Value.absent(),
                 Value<bool> hasPsychTest = const Value.absent(),
                 Value<String?> counselorId = const Value.absent(),
@@ -8859,6 +9551,7 @@ class $$StudentsTableTableTableManager
                 emergencyContact: emergencyContact,
                 emergencyRelation: emergencyRelation,
                 emergencyPhone: emergencyPhone,
+                profileImageUrl: profileImageUrl,
                 hasCumulativeRecord: hasCumulativeRecord,
                 hasPsychTest: hasPsychTest,
                 counselorId: counselorId,
@@ -8882,6 +9575,7 @@ class $$StudentsTableTableTableManager
                 counselingSessionsTableRefs = false,
                 cumulativeRecordsTableRefs = false,
                 academicRecordsTableRefs = false,
+                medicalHistoryTableRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -8890,6 +9584,7 @@ class $$StudentsTableTableTableManager
                     if (counselingSessionsTableRefs) db.counselingSessionsTable,
                     if (cumulativeRecordsTableRefs) db.cumulativeRecordsTable,
                     if (academicRecordsTableRefs) db.academicRecordsTable,
+                    if (medicalHistoryTableRefs) db.medicalHistoryTable,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -8978,6 +9673,27 @@ class $$StudentsTableTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (medicalHistoryTableRefs)
+                        await $_getPrefetchedData<
+                          StudentsTableData,
+                          $StudentsTableTable,
+                          MedicalHistoryTableData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StudentsTableTableReferences
+                              ._medicalHistoryTableRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StudentsTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).medicalHistoryTableRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.studentId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -9003,6 +9719,7 @@ typedef $$StudentsTableTableProcessedTableManager =
         bool counselingSessionsTableRefs,
         bool cumulativeRecordsTableRefs,
         bool academicRecordsTableRefs,
+        bool medicalHistoryTableRefs,
       })
     >;
 typedef $$PsychologicalTestsTableTableCreateCompanionBuilder =
@@ -11769,6 +12486,408 @@ typedef $$AuditLogsTableTableProcessedTableManager =
       AuditLogsTableData,
       PrefetchHooks Function()
     >;
+typedef $$MedicalHistoryTableTableCreateCompanionBuilder =
+    MedicalHistoryTableCompanion Function({
+      required String id,
+      required String studentId,
+      Value<String?> illnesses,
+      Value<String?> medications,
+      Value<String?> allergies,
+      Value<String?> conditions,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$MedicalHistoryTableTableUpdateCompanionBuilder =
+    MedicalHistoryTableCompanion Function({
+      Value<String> id,
+      Value<String> studentId,
+      Value<String?> illnesses,
+      Value<String?> medications,
+      Value<String?> allergies,
+      Value<String?> conditions,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$MedicalHistoryTableTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $MedicalHistoryTableTable,
+          MedicalHistoryTableData
+        > {
+  $$MedicalHistoryTableTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $StudentsTableTable _studentIdTable(_$AppDatabase db) =>
+      db.studentsTable.createAlias(
+        $_aliasNameGenerator(
+          db.medicalHistoryTable.studentId,
+          db.studentsTable.id,
+        ),
+      );
+
+  $$StudentsTableTableProcessedTableManager get studentId {
+    final $_column = $_itemColumn<String>('student_id')!;
+
+    final manager = $$StudentsTableTableTableManager(
+      $_db,
+      $_db.studentsTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_studentIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$MedicalHistoryTableTableFilterComposer
+    extends Composer<_$AppDatabase, $MedicalHistoryTableTable> {
+  $$MedicalHistoryTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get illnesses => $composableBuilder(
+    column: $table.illnesses,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get medications => $composableBuilder(
+    column: $table.medications,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get allergies => $composableBuilder(
+    column: $table.allergies,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get conditions => $composableBuilder(
+    column: $table.conditions,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$StudentsTableTableFilterComposer get studentId {
+    final $$StudentsTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.studentId,
+      referencedTable: $db.studentsTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StudentsTableTableFilterComposer(
+            $db: $db,
+            $table: $db.studentsTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicalHistoryTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $MedicalHistoryTableTable> {
+  $$MedicalHistoryTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get illnesses => $composableBuilder(
+    column: $table.illnesses,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get medications => $composableBuilder(
+    column: $table.medications,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get allergies => $composableBuilder(
+    column: $table.allergies,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get conditions => $composableBuilder(
+    column: $table.conditions,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$StudentsTableTableOrderingComposer get studentId {
+    final $$StudentsTableTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.studentId,
+      referencedTable: $db.studentsTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StudentsTableTableOrderingComposer(
+            $db: $db,
+            $table: $db.studentsTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicalHistoryTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MedicalHistoryTableTable> {
+  $$MedicalHistoryTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get illnesses =>
+      $composableBuilder(column: $table.illnesses, builder: (column) => column);
+
+  GeneratedColumn<String> get medications => $composableBuilder(
+    column: $table.medications,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get allergies =>
+      $composableBuilder(column: $table.allergies, builder: (column) => column);
+
+  GeneratedColumn<String> get conditions => $composableBuilder(
+    column: $table.conditions,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$StudentsTableTableAnnotationComposer get studentId {
+    final $$StudentsTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.studentId,
+      referencedTable: $db.studentsTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StudentsTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.studentsTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicalHistoryTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MedicalHistoryTableTable,
+          MedicalHistoryTableData,
+          $$MedicalHistoryTableTableFilterComposer,
+          $$MedicalHistoryTableTableOrderingComposer,
+          $$MedicalHistoryTableTableAnnotationComposer,
+          $$MedicalHistoryTableTableCreateCompanionBuilder,
+          $$MedicalHistoryTableTableUpdateCompanionBuilder,
+          (MedicalHistoryTableData, $$MedicalHistoryTableTableReferences),
+          MedicalHistoryTableData,
+          PrefetchHooks Function({bool studentId})
+        > {
+  $$MedicalHistoryTableTableTableManager(
+    _$AppDatabase db,
+    $MedicalHistoryTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MedicalHistoryTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MedicalHistoryTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$MedicalHistoryTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> studentId = const Value.absent(),
+                Value<String?> illnesses = const Value.absent(),
+                Value<String?> medications = const Value.absent(),
+                Value<String?> allergies = const Value.absent(),
+                Value<String?> conditions = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MedicalHistoryTableCompanion(
+                id: id,
+                studentId: studentId,
+                illnesses: illnesses,
+                medications: medications,
+                allergies: allergies,
+                conditions: conditions,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String studentId,
+                Value<String?> illnesses = const Value.absent(),
+                Value<String?> medications = const Value.absent(),
+                Value<String?> allergies = const Value.absent(),
+                Value<String?> conditions = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MedicalHistoryTableCompanion.insert(
+                id: id,
+                studentId: studentId,
+                illnesses: illnesses,
+                medications: medications,
+                allergies: allergies,
+                conditions: conditions,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$MedicalHistoryTableTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({studentId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (studentId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.studentId,
+                                referencedTable:
+                                    $$MedicalHistoryTableTableReferences
+                                        ._studentIdTable(db),
+                                referencedColumn:
+                                    $$MedicalHistoryTableTableReferences
+                                        ._studentIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MedicalHistoryTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MedicalHistoryTableTable,
+      MedicalHistoryTableData,
+      $$MedicalHistoryTableTableFilterComposer,
+      $$MedicalHistoryTableTableOrderingComposer,
+      $$MedicalHistoryTableTableAnnotationComposer,
+      $$MedicalHistoryTableTableCreateCompanionBuilder,
+      $$MedicalHistoryTableTableUpdateCompanionBuilder,
+      (MedicalHistoryTableData, $$MedicalHistoryTableTableReferences),
+      MedicalHistoryTableData,
+      PrefetchHooks Function({bool studentId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -11798,4 +12917,6 @@ class $AppDatabaseManager {
       $$BackupSettingsTableTableTableManager(_db, _db.backupSettingsTable);
   $$AuditLogsTableTableTableManager get auditLogsTable =>
       $$AuditLogsTableTableTableManager(_db, _db.auditLogsTable);
+  $$MedicalHistoryTableTableTableManager get medicalHistoryTable =>
+      $$MedicalHistoryTableTableTableManager(_db, _db.medicalHistoryTable);
 }
