@@ -1,3 +1,4 @@
+import 'package:data_table_2/data_table_2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -32,105 +33,93 @@ class UsersScreen extends ConsumerWidget {
       backgroundColor: AppTheme.surfaceColor,
       appBar: AppBar(
         title: const Text('User Management'),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1),
+        ),
         actions: [
           FilledButton.icon(
-            onPressed: () =>
-                _showUserDialog(context, ref, isCreate: true),
+            onPressed: () => _showUserDialog(context, ref, isCreate: true),
             icon: const Icon(Icons.add, size: 18),
             label: const Text('Add User'),
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: AppTheme.primaryColor,
-            ),
           ),
           const SizedBox(width: 16),
         ],
       ),
       body: usersAsync.when(
-        loading: () =>
-            const Center(child: CircularProgressIndicator()),
+        loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error: $e')),
-        data: (users) => SingleChildScrollView(
+        data: (users) => Padding(
           padding: const EdgeInsets.all(24),
           child: Card(
-            child: DataTable(
+            child: DataTable2(
+              headingRowHeight: 44,
+              dataRowHeight: 52,
+              showCheckboxColumn: false,
+              minWidth: 720,
+              headingRowColor:
+                  WidgetStateProperty.all(AppTheme.surface),
+              border: const TableBorder(
+                top: BorderSide(color: AppTheme.border),
+                horizontalInside: BorderSide(color: AppTheme.border),
+              ),
               columns: const [
-                DataColumn(label: Text('Username')),
-                DataColumn(label: Text('Full Name')),
-                DataColumn(label: Text('Role')),
-                DataColumn(label: Text('College')),
-                DataColumn(label: Text('Status')),
-                DataColumn(label: Text('Last Login')),
-                DataColumn(label: Text('Actions')),
+                DataColumn2(label: Text('Username'), size: ColumnSize.M),
+                DataColumn2(label: Text('Full Name'), size: ColumnSize.L),
+                DataColumn2(label: Text('Role'), size: ColumnSize.S),
+                DataColumn2(label: Text('College'), size: ColumnSize.S),
+                DataColumn2(label: Text('Status'), size: ColumnSize.S),
+                DataColumn2(label: Text('Last Login'), size: ColumnSize.M),
+                DataColumn2(label: Text('Actions'), size: ColumnSize.M),
               ],
-              rows: users.map((user) => DataRow(cells: [
-                    DataCell(Text(user.username,
-                        style: const TextStyle(
-                            fontFamily: 'monospace',
-                            fontWeight: FontWeight.w600))),
-                    DataCell(Text(user.fullName)),
-                    DataCell(_RoleChip(user.role)),
-                    DataCell(Text(user.college ?? '—')),
-                    DataCell(Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          user.isActive
-                              ? Icons.check_circle
-                              : Icons.cancel,
-                          size: 14,
-                          color: user.isActive
-                              ? Colors.green
-                              : Colors.red,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(user.isActive ? 'Active' : 'Inactive',
-                            style: TextStyle(
-                                fontSize: 12,
+              rows: users
+                  .map((user) => DataRow2(cells: [
+                        DataCell(Text(user.username,
+                            style: const TextStyle(
+                                fontFamily: 'monospace',
+                                fontWeight: FontWeight.w600))),
+                        DataCell(Text(user.fullName)),
+                        DataCell(_RoleChip(user.role)),
+                        DataCell(Text(user.college ?? '—')),
+                        DataCell(_StatusBadge(user.isActive)),
+                        DataCell(Text(
+                            DateFormatter.formatDateTime(user.lastLogin),
+                            style: const TextStyle(fontSize: 12))),
+                        DataCell(Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.edit, size: 18),
+                              onPressed: () =>
+                                  _showUserDialog(context, ref, user: user),
+                              tooltip: 'Edit',
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.key, size: 18),
+                              onPressed: () => _showChangePasswordDialog(
+                                  context, ref, user),
+                              tooltip: 'Change password',
+                            ),
+                            IconButton(
+                              icon: Icon(
+                                user.isActive
+                                    ? Icons.block
+                                    : Icons.check_circle_outline,
+                                size: 18,
                                 color: user.isActive
-                                    ? Colors.green
-                                    : Colors.red)),
-                      ],
-                    )),
-                    DataCell(Text(
-                        DateFormatter.formatDateTime(user.lastLogin),
-                        style: const TextStyle(fontSize: 12))),
-                    DataCell(Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.edit, size: 18),
-                          onPressed: () => _showUserDialog(
-                              context, ref,
-                              user: user),
-                          tooltip: 'Edit',
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.key, size: 18),
-                          onPressed: () =>
-                              _showChangePasswordDialog(context, ref, user),
-                          tooltip: 'Change password',
-                        ),
-                        IconButton(
-                          icon: Icon(
-                            user.isActive
-                                ? Icons.block
-                                : Icons.check_circle_outline,
-                            size: 18,
-                            color: user.isActive
-                                ? Colors.orange
-                                : Colors.green,
-                          ),
-                          onPressed: () => ref
-                              .read(usersNotifierProvider.notifier)
-                              .toggleStatus(user.id, !user.isActive),
-                          tooltip: user.isActive
-                              ? 'Deactivate'
-                              : 'Activate',
-                        ),
-                      ],
-                    )),
-                  ])).toList(),
+                                    ? AppTheme.warning
+                                    : AppTheme.success,
+                              ),
+                              onPressed: () => ref
+                                  .read(usersNotifierProvider.notifier)
+                                  .toggleStatus(user.id, !user.isActive),
+                              tooltip:
+                                  user.isActive ? 'Deactivate' : 'Activate',
+                            ),
+                          ],
+                        )),
+                      ]))
+                  .toList(),
             ),
           ),
         ),
@@ -155,6 +144,28 @@ class UsersScreen extends ConsumerWidget {
   }
 }
 
+class _StatusBadge extends StatelessWidget {
+  final bool active;
+  const _StatusBadge(this.active);
+
+  @override
+  Widget build(BuildContext context) {
+    final color = active ? AppTheme.success : AppTheme.danger;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        active ? 'Active' : 'Inactive',
+        style: TextStyle(
+            fontSize: 11, fontWeight: FontWeight.w600, color: color),
+      ),
+    );
+  }
+}
+
 class _RoleChip extends StatelessWidget {
   final String role;
   const _RoleChip(this.role);
@@ -162,17 +173,21 @@ class _RoleChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = switch (role) {
-      'super_admin' => Colors.purple,
-      'counselor' => AppTheme.primaryColor,
-      _ => Colors.teal,
+      'super_admin' => AppTheme.danger,
+      'counselor'   => AppTheme.primary,
+      _             => AppTheme.success,
     };
-    return Chip(
-      label: Text(RoleConstants.label(role),
-          style: TextStyle(fontSize: 11, color: color)),
-      backgroundColor: color.withOpacity(0.1),
-      side: BorderSide(color: color.withOpacity(0.3)),
-      visualDensity: VisualDensity.compact,
-      padding: EdgeInsets.zero,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        RoleConstants.label(role),
+        style: TextStyle(
+            fontSize: 11, fontWeight: FontWeight.w600, color: color),
+      ),
     );
   }
 }

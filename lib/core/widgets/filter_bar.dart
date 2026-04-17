@@ -48,7 +48,7 @@ class FilterDropdown extends StatelessWidget {
   final String? value;
   final List<(String, String)> items;
   final void Function(String?) onChanged;
-  final double width;
+  final double minWidth;
 
   const FilterDropdown({
     super.key,
@@ -56,30 +56,32 @@ class FilterDropdown extends StatelessWidget {
     required this.value,
     required this.items,
     required this.onChanged,
-    this.width = 160,
+    this.minWidth = 140,
   });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: width,
-      height: 38,
-      child: DropdownButtonFormField<String>(
-        value: value?.isEmpty ?? true ? null : value,
-        decoration: InputDecoration(
-          labelText: label,
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
-          isDense: true,
+    return ConstrainedBox(
+      constraints: BoxConstraints(minWidth: minWidth),
+      child: IntrinsicWidth(
+        child: DropdownButtonFormField<String>(
+          value: value?.isEmpty ?? true ? null : value,
+          isExpanded: true,
+          decoration: InputDecoration(
+            labelText: label,
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+            isDense: true,
+          ),
+          items: [
+            const DropdownMenuItem(value: '', child: Text('All')),
+            ...items.map((item) => DropdownMenuItem(
+                  value: item.$1,
+                  child: Text(item.$2),
+                )),
+          ],
+          onChanged: onChanged,
         ),
-        items: [
-          const DropdownMenuItem(value: '', child: Text('All')),
-          ...items.map((item) => DropdownMenuItem(
-                value: item.$1,
-                child: Text(item.$2),
-              )),
-        ],
-        onChanged: onChanged,
       ),
     );
   }
@@ -120,9 +122,8 @@ class _SearchFieldState extends State<SearchField> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: widget.width,
-      height: 38,
+    return ConstrainedBox(
+      constraints: BoxConstraints(minWidth: 160, maxWidth: widget.width),
       child: TextField(
         controller: _ctrl,
         decoration: InputDecoration(

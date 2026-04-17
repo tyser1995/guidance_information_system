@@ -6,6 +6,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../providers/students_provider.dart';
+import '../providers/medical_history_provider.dart';
 import '../../../psychological/presentation/providers/psych_provider.dart';
 import '../../../counseling/presentation/providers/counseling_provider.dart';
 
@@ -18,6 +19,7 @@ class StudentDetailScreen extends ConsumerWidget {
     final studentAsync = ref.watch(studentDetailProvider(id));
     final psychAsync = ref.watch(psychByStudentProvider(id));
     final counselingAsync = ref.watch(counselingByStudentProvider(id));
+    final medicalAsync = ref.watch(medicalHistoryProvider(id));
 
     return studentAsync.when(
       loading: () =>
@@ -134,6 +136,38 @@ class StudentDetailScreen extends ConsumerWidget {
                             ],
                           ),
                         ),
+                      ),
+                      const SizedBox(height: 16),
+                      // Medical history
+                      medicalAsync.when(
+                        loading: () => const SizedBox.shrink(),
+                        error: (_, __) => const SizedBox.shrink(),
+                        data: (medical) {
+                          if (medical == null || medical.isEmpty) {
+                            return const SizedBox.shrink();
+                          }
+                          return Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(20),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _CardTitle('Medical History'),
+                                  _InfoGrid([
+                                    if (medical.illnesses?.isNotEmpty ?? false)
+                                      ('Illnesses', medical.illnesses!),
+                                    if (medical.medications?.isNotEmpty ?? false)
+                                      ('Medications', medical.medications!),
+                                    if (medical.allergies?.isNotEmpty ?? false)
+                                      ('Allergies', medical.allergies!),
+                                    if (medical.conditions?.isNotEmpty ?? false)
+                                      ('Other Conditions', medical.conditions!),
+                                  ]),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
                       ),
                       const SizedBox(height: 16),
                       // Family

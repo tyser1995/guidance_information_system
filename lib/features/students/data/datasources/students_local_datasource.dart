@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 import '../../../../database/app_database.dart';
+import 'student_datasource.dart';
 
 class StudentsFilter {
   final String? search;
@@ -24,7 +25,7 @@ class StudentsFilter {
   });
 }
 
-class StudentsLocalDataSource {
+class StudentsLocalDataSource implements StudentDataSource {
   final AppDatabase _db;
   final _uuid = const Uuid();
 

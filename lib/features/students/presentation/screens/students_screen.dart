@@ -23,16 +23,15 @@ class StudentsScreen extends ConsumerWidget {
       backgroundColor: AppTheme.surfaceColor,
       appBar: AppBar(
         title: const Text('Students'),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1),
+        ),
         actions: [
           FilledButton.icon(
             onPressed: () => context.go('/students/new'),
             icon: const Icon(Icons.add, size: 18),
             label: const Text('Add Student'),
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: AppTheme.primaryColor,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-            ),
           ),
           const SizedBox(width: 16),
         ],

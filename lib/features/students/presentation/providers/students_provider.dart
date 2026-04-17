@@ -204,6 +204,7 @@ StudentEntity _mapToEntity(StudentsTableData d) => StudentEntity(
       hasPsychTest: d.hasPsychTest,
       counselorId: d.counselorId,
       remarks: d.remarks,
+      profileImageUrl: d.profileImageUrl,
       enrolledAt: d.enrolledAt,
       createdAt: d.createdAt,
       updatedAt: d.updatedAt,

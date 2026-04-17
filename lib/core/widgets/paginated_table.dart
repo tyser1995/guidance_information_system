@@ -1,4 +1,6 @@
+import 'package:data_table_2/data_table_2.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 class GisPaginatedTable<T> extends StatelessWidget {
   final List<T> rows;
@@ -26,7 +28,6 @@ class GisPaginatedTable<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -35,21 +36,28 @@ class GisPaginatedTable<T> extends StatelessWidget {
         else
           const SizedBox(height: 2),
         Expanded(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.vertical,
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: DataTable(
-                columns: columns,
-                rows: rows.map(rowBuilder).toList(),
-                headingRowHeight: 44,
-                dataRowMinHeight: 48,
-                dataRowMaxHeight: 56,
-                showCheckboxColumn: false,
-                border: TableBorder(
-                  horizontalInside: BorderSide(
-                    color: theme.colorScheme.outline.withOpacity(0.2),
-                  ),
+          child: DataTable2(
+            columns: columns,
+            rows: rows.map(rowBuilder).toList(),
+            headingRowHeight: 44,
+            dataRowHeight: 52,
+            showCheckboxColumn: false,
+            // minWidth triggers horizontal scroll on small screens
+            minWidth: 640,
+            headingRowColor: WidgetStateProperty.all(AppTheme.surface),
+            border: TableBorder(
+              top: const BorderSide(color: AppTheme.border),
+              bottom: BorderSide.none,
+              horizontalInside: const BorderSide(color: AppTheme.border),
+              left: BorderSide.none,
+              right: BorderSide.none,
+            ),
+            empty: const Center(
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 40),
+                child: Text(
+                  'No records found',
+                  style: TextStyle(color: AppTheme.textSecondary, fontSize: 14),
                 ),
               ),
             ),
@@ -91,36 +99,42 @@ class _PaginationBar extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(color: Theme.of(context).dividerColor),
-        ),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: AppTheme.border)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            totalCount == 0 ? 'No records' : 'Showing $start–$end of $totalCount',
-            style: Theme.of(context).textTheme.bodySmall,
+            totalCount == 0
+                ? 'No records'
+                : 'Showing $start–$end of $totalCount',
+            style: const TextStyle(
+                fontSize: 12, color: AppTheme.textSecondary),
           ),
           Row(
             children: [
               IconButton(
                 icon: const Icon(Icons.first_page),
-                onPressed: currentPage > 0 ? () => onPageChanged(0) : null,
-                iconSize: 20,
+                onPressed:
+                    currentPage > 0 ? () => onPageChanged(0) : null,
+                iconSize: 18,
+                visualDensity: VisualDensity.compact,
               ),
               IconButton(
                 icon: const Icon(Icons.chevron_left),
-                onPressed:
-                    currentPage > 0 ? () => onPageChanged(currentPage - 1) : null,
-                iconSize: 20,
+                onPressed: currentPage > 0
+                    ? () => onPageChanged(currentPage - 1)
+                    : null,
+                iconSize: 18,
+                visualDensity: VisualDensity.compact,
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Text(
                   'Page ${totalPages == 0 ? 0 : currentPage + 1} of $totalPages',
-                  style: Theme.of(context).textTheme.bodySmall,
+                  style: const TextStyle(
+                      fontSize: 12, color: AppTheme.textSecondary),
                 ),
               ),
               IconButton(
@@ -128,14 +142,16 @@ class _PaginationBar extends StatelessWidget {
                 onPressed: currentPage < totalPages - 1
                     ? () => onPageChanged(currentPage + 1)
                     : null,
-                iconSize: 20,
+                iconSize: 18,
+                visualDensity: VisualDensity.compact,
               ),
               IconButton(
                 icon: const Icon(Icons.last_page),
                 onPressed: currentPage < totalPages - 1
                     ? () => onPageChanged(totalPages - 1)
                     : null,
-                iconSize: 20,
+                iconSize: 18,
+                visualDensity: VisualDensity.compact,
               ),
             ],
           ),

@@ -33,6 +33,7 @@ class StudentEntity extends Equatable {
   final bool hasPsychTest;
   final String? counselorId;
   final String? remarks;
+  final String? profileImageUrl;
   final DateTime? enrolledAt;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -70,6 +71,7 @@ class StudentEntity extends Equatable {
     this.hasPsychTest = false,
     this.counselorId,
     this.remarks,
+    this.profileImageUrl,
     this.enrolledAt,
     required this.createdAt,
     required this.updatedAt,

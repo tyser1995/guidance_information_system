@@ -10,6 +10,7 @@ import 'tables/cumulative_records_table.dart';
 import 'tables/academic_records_table.dart';
 import 'tables/backup_settings_table.dart';
 import 'tables/audit_logs_table.dart';
+import 'tables/medical_history_table.dart';
 
 part 'app_database.g.dart';
 
@@ -23,6 +24,7 @@ part 'app_database.g.dart';
     AcademicRecordsTable,
     BackupSettingsTable,
     AuditLogsTable,
+    MedicalHistoryTable,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -31,13 +33,20 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) async {
           await m.createAll();
           await _seedDefaultData();
+        },
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.addColumn(
+                studentsTable, studentsTable.profileImageUrl);
+            await m.createTable(medicalHistoryTable);
+          }
         },
       );
 

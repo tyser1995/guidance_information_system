@@ -38,7 +38,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final state = ref.watch(authProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.primaryColor,
+      backgroundColor: AppTheme.primary,
       body: Center(
         child: Container(
           width: 420,
@@ -64,11 +64,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppTheme.primaryColor.withOpacity(0.1),
+                      color: AppTheme.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: const Icon(Icons.school,
-                        size: 40, color: AppTheme.primaryColor),
+                        size: 40, color: AppTheme.primary),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -77,7 +77,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w800,
-                        color: AppTheme.primaryColor,
+                        color: AppTheme.primary,
                       ),
                 ),
                 Text(
@@ -153,12 +153,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           )
                         : const Text('Sign In'),
                   ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Default: admin / Admin@123',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 11, color: Colors.grey[400]),
                 ),
               ],
             ),
